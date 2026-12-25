@@ -1,0 +1,382 @@
+:root {
+    --ink: #0f2a33;
+    --panel: #17404b;
+    --edge: #2d6170;
+    --text: #f6f1df;
+    --soft: #b9cfcf;
+    --light: #ffd76a;
+    --door: #8fe3a8;
+    font: 600 clamp(15px, 1.1vw + 8px, 26px)/1.35 "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+body {
+    display: grid;
+    background: var(--ink);
+    color: var(--text);
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(150px, 17vw, 330px);
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+button {
+    font: inherit;
+    color: var(--text);
+    background: var(--panel);
+    border: 2px solid var(--edge);
+    border-radius: 0.5em;
+    min-height: 44px;
+    padding: 0.3em 0.8em;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--light);
+    outline-offset: 2px;
+}
+
+button.main {
+    background: var(--light);
+    border-color: var(--light);
+    color: var(--ink);
+    font-weight: 800;
+}
+
+button:disabled {
+    background: transparent;
+    border-color: var(--edge);
+    color: var(--soft);
+    cursor: default;
+}
+
+header {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    padding: 4px 10px;
+}
+
+#brand {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: 1.15em;
+    font-weight: 800;
+    white-space: nowrap;
+    touch-action: none;
+}
+
+#progress {
+    display: flex;
+    gap: 0.3em;
+    margin-left: auto;
+}
+
+#progress i {
+    width: 0.7em;
+    height: 0.7em;
+    border-radius: 50%;
+    border: 2px solid var(--soft);
+}
+
+#progress i.done {
+    background: var(--soft);
+}
+
+#progress i.now {
+    background: var(--light);
+    border-color: var(--light);
+}
+
+#total {
+    min-width: 3em;
+    text-align: right;
+    font-size: 1.15em;
+    font-variant-numeric: tabular-nums;
+}
+
+#mute {
+    font-size: 0.8em;
+    white-space: nowrap;
+}
+
+body[data-phase="attract"] :is(#progress, #total) {
+    visibility: hidden;
+}
+
+#stage {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    padding: 0 0 8px 8px;
+}
+
+#field {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+#stage > .card {
+    position: absolute;
+    left: 50%;
+    top: 12px;
+    transform: translateX(-50%);
+    pointer-events: none;
+    width: max-content;
+}
+
+#stage > .card.low {
+    top: auto;
+    bottom: 20px;
+}
+
+.card {
+    background: var(--ink);
+    border: 2px solid var(--edge);
+    border-radius: 0.8em;
+    padding: 0.9em 1.3em;
+    text-align: center;
+    max-width: min(92vw, 26em);
+}
+
+.card h2 {
+    font-size: 1.5em;
+    line-height: 1.15;
+}
+
+.card p {
+    color: var(--soft);
+}
+
+#result-score {
+    font-size: 1.8em;
+    color: var(--light);
+}
+
+aside {
+    padding: 8px 12px;
+    min-height: 0;
+    display: grid;
+    align-content: center;
+}
+
+aside section {
+    display: grid;
+    gap: 0.6em;
+}
+
+#intro ol {
+    padding-left: 1.2em;
+    display: grid;
+    gap: 0.4em;
+}
+
+#intro li::marker {
+    color: var(--light);
+}
+
+#best {
+    color: var(--soft);
+    font-size: 0.85em;
+}
+
+#timer {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+#timer b {
+    font-size: 1.9em;
+    min-width: 1.3em;
+    font-variant-numeric: tabular-nums;
+}
+
+#timer span {
+    flex: 1;
+    height: 0.5em;
+    border-radius: 1em;
+    background: var(--panel);
+    overflow: hidden;
+}
+
+#bar {
+    display: block;
+    height: 100%;
+    background: var(--light);
+    transform-origin: left;
+}
+
+#hint {
+    min-height: 4.1em;
+    font-size: 0.9em;
+}
+
+#clouds {
+    display: flex;
+    gap: 0.4em;
+}
+
+#clouds i {
+    width: 2em;
+    height: 1.1em;
+    border-radius: 1em;
+    background: var(--text);
+}
+
+#clouds i.used {
+    background: transparent;
+    box-shadow: inset 0 0 0 2px var(--edge);
+}
+
+body[data-phase="attract"] #plan, body:not([data-phase="attract"]) #intro {
+    display: none;
+}
+
+body:not([data-phase="plan"], [data-phase="attract"]) #plan {
+    visibility: hidden;
+}
+
+.cover {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgb(15 42 51 / 0.82);
+    padding: 8px;
+}
+
+.cover .card {
+    max-height: 100%;
+    overflow: auto;
+    min-width: min(92vw, 18em);
+    display: grid;
+    gap: 0.5em;
+}
+
+#letters {
+    display: flex;
+    justify-content: center;
+    gap: 0.7em;
+}
+
+#letters div {
+    display: grid;
+    justify-items: center;
+}
+
+#letters button {
+    width: 3.2em;
+}
+
+#letters output {
+    font-size: 2.4em;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+#list {
+    list-style: none;
+    padding: 0;
+    columns: 2;
+    column-gap: 1.6em;
+    font-variant-numeric: tabular-nums;
+}
+
+#list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.8em;
+    break-inside: avoid;
+}
+
+#list li.mine {
+    color: var(--light);
+}
+
+@media (orientation: portrait) {
+    body {
+        grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+    }
+
+    #stage {
+        padding: 0 6px;
+    }
+
+    aside {
+        padding: 8px 12px 12px;
+    }
+
+    #intro ol {
+        gap: 0;
+        font-size: 0.95em;
+    }
+
+    #plan {
+        grid-template-columns: auto 1fr 1.4fr;
+        align-items: center;
+    }
+
+    #timer, #hint {
+        grid-column: 1 / -1;
+    }
+
+    #hint {
+        min-height: 2.7em;
+    }
+
+    #timer b {
+        font-size: 1.4em;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 480px) {
+    aside section {
+        gap: 0.4em;
+    }
+
+    .cover .card {
+        gap: 0.25em;
+        padding-block: 0.5em;
+    }
+
+    #letters button {
+        min-height: 40px;
+        padding-block: 0;
+    }
+
+    #letters output {
+        font-size: 1.9em;
+    }
+}
+
+@media (max-width: 420px) {
+    header {
+        gap: 0.5em;
+    }
+}
